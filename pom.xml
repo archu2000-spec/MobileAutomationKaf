@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.example</groupId>
+
+    <artifactId>MobileAutomationKAF</artifactId>
+
+    <version>1.0-SNAPSHOT</version>
+
+
+    <properties>
+
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <appium.java.client.version>9.2.2</appium.java.client.version> <selenium.version>4.22.0</selenium.version>           <cucumber.version>7.18.0</cucumber.version>           <testng.version>7.10.2</testng.version>
+        <junit.version>4.13.2</junit.version>
+        <commons.io.version>2.16.1</commons.io.version>
+
+    </properties>
+
+
+    <dependencies>
+
+        <dependency>
+
+            <groupId>io.appium</groupId>
+
+            <artifactId>java-client</artifactId>
+
+            <version>9.5.0</version>
+
+        </dependency>
+
+
+
+
+
+
+
+
+        <!-- <dependency>-->
+
+        <!-- <groupId>io.cucumber</groupId>-->
+
+        <!-- <artifactId>cucumber-java</artifactId>-->
+
+        <!-- <version>7.18.0</version> <scope>test</scope>-->
+
+        <!-- </dependency>-->
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-testng</artifactId>
+            <version>7.18.0</version>
+            <scope>test</scope>
+
+        </dependency>
+
+
+
+
+
+        <!-- Appium Java Client -->
+
+
+
+        <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-java</artifactId>
+
+            <version>7.27.0</version>
+
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-junit -->
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-junit</artifactId>
+
+            <version>7.27.0</version>
+
+            <scope>test</scope>
+
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-core -->
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-core</artifactId>
+
+            <version>7.27.0</version>
+
+        </dependency>
+
+
+        <!-- Cucumber-JVM -->
+
+
+        <!-- JUnit for test runner -->
+
+
+
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.12</version> </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.5.13</version> <scope>test</scope>
+        </dependency>
+
+
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>7.27.0</version> <scope>test</scope>
+        </dependency>
+
+        <!-- Selenium WebDriver (Appium uses WebDriver protocol) -->
+
+
+
+
+
+
+
+        <!-- Apache Commons IO for file operations (e.g., screenshots) -->
+
+
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.16.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>net.masterthought</groupId>
+            <artifactId>maven-cucumber-reporting</artifactId>
+            <version>5.8.0</version> </dependency>
+
+
+
+        <dependency>
+            <groupId>com.relevantcodes</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>2.41.2</version>
+        </dependency>
+
+
+
+
+
+        <!-- TestNG Dependency -->
+
+
+        <!-- Extent Reports Dependency -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.0.9</version> <!-- Use the latest stable version -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.11.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>2.3.31</version> <!-- Use a version that is 2.3.30 or higher -->
+        </dependency>
+
+
+    </dependencies>
+
+
+
+
+    <build>
+
+        <plugins>
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-compiler-plugin</artifactId>
+
+                <version>3.11.0</version>
+
+                <configuration>
+
+                    <encoding>UTF-8</encoding>
+
+                    <source>8</source>
+
+                    <target>8</target>
+
+                    <compilerArgs>--enable-preview</compilerArgs>
+
+                </configuration>
+
+            </plugin>
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-surefire-plugin</artifactId>
+
+                <version>3.0.0-M5</version>
+
+                <configuration>
+
+                    <testFailureIgnore>true</testFailureIgnore>
+
+                    <includes>
+
+                        <include>**/TestRunner.java</include>
+
+                    </includes>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
