@@ -1,4 +1,4 @@
-@IntraPayment
+@IntraPaymentFlow
 
 Feature: user able to create the transaction without biometric scenario-Bank Transfer(KAF DB Bank)
 
