@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <theme>dark</theme>
+
+        <documentTitle>My Automation Test Report</documentTitle>
+
+        <reportName>Cucumber Test Results</reportName>
+
+        <testViewChartLocation>bottom</testViewChartLocation>
+
+        <scripts>
+            <![CDATA[
+                $(document).ready(function() {
+                    // Custom JavaScript code here
+                });
+            ]]>
+        </scripts>
+        <styles>
+            <![CDATA[
+                /* Custom CSS styles here */
+            ]]>
+        </styles>
+    </configuration>
+</extentreports>

@@ -6,7 +6,11 @@ import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.kaf.utilities.TestUtils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.kaf.utilities.MobileScrollUtils;
+import org.openqa.selenium.By;
 
+
+import javax.swing.*;
 import java.time.Duration;
 
 
@@ -43,6 +47,9 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(xpath = "//android.widget.Button[@content-desc=\"0\"]")
     public WebElement enter6Pin;
 
+    @AndroidFindBy(xpath = "//android.widget.Button[@content-desc=\"1\"]")
+    public WebElement enterIncorrectPin;
+
     @AndroidFindBy(xpath = "//android.widget.Button[@resource-id=\"com.android.systemui:id/button_negative\"]")
     private WebElement clickCancelOnBiometric;
 
@@ -67,7 +74,7 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Continue\")")
     private WebElement clickContinue;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"0.01\")")
+    @AndroidFindBy(className = "android.widget.EditText")
     private WebElement getAmountToTransfer;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.ImageView\").instance(2)")
@@ -91,20 +98,40 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(xpath = "//android.widget.EditText[@text=\"Enter a reference\"]")
     private WebElement enterReference2;
 
+    @AndroidFindBy(xpath = "/hierarchy/android.widget.FrameLayout")
+    private WebElement clickCloseArrow;
+
+
+
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Approve\")")
     private WebElement clickApprove;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Reject\")")
+    private WebElement clickReject;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Done\")")
     private WebElement clickDone;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"MYR 0.01\")")
+    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.view.ViewGroup\").instance(20)")
+    private WebElement clickBasicPlus;
+
+    @AndroidFindBy(xpath = "//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[2]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup")
+    private WebElement clickRecentTransaction;
+
+
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text='Amount']/following-sibling::android.widget.TextView")
     private WebElement validateAmount;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"KAF Digital Bank\")")
     private WebElement validateKafBank;
 
+    //it is showing successful status
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"tesing kaf /\")")
     private WebElement validateFrom;
+
+    //it is showing unsuccessful status
+//    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"tesing kaf /(1400001541)\")")
+//    private WebElement validateFrom;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"1400001622\")")
     private WebElement validateAccountNo;
@@ -124,6 +151,12 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Success\")")
     private WebElement getSucessStatus;
 
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Unsuccessful\")")
+    private WebElement getUnSucessFulStatus;
+
+    @AndroidFindBy(xpath = "//android.widget.TextView[@text=\"Transaction Placed\"]")
+    private WebElement getTransactionPlacedStatus;
+
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"1400001622\")")
     private WebElement getAccountNo;
 
@@ -135,6 +168,9 @@ public class IntraBankPaymentPage extends BasePage {
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Welcome Back\")")
     private WebElement getWelcomeBackText;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Oops! Something went wrong. Please try again later or contact support if needed.\")")
+    private WebElement getErrorMsg;
 
     @AndroidFindBy(xpath = "//android.widget.TextView[@text=\"tesing kaf /(1400001541)\"]")
     private WebElement getTransferFrom;
@@ -151,6 +187,21 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Transfers\")")
     private WebElement getTransfersScreen;
 
+    @AndroidFindBy(xpath = "//android.widget.FrameLayout[@resource-id=\"com.kdb.kafdigitalbanking:id/SCROLL_LAYOUT\"]/android.view.ViewGroup/android.view.ViewGroup[3]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]/android.widget.ImageView")
+    private WebElement clickAccounts;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Invalid account number\")")
+    private WebElement invalidAccountNumberText;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Continue\")")
+    private WebElement isContinueButtonDisabled;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"1400001623\")")
+    private WebElement clickInvalidAccountNo;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"To keep your account secure, a selfie verification is needed for transactions over RM 10,000.00.\")")
+    private WebElement getReminderMsg;
+
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Bank Transfer\")")
     private WebElement getBankTransferScreen;
 
@@ -159,6 +210,9 @@ public class IntraBankPaymentPage extends BasePage {
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Review Your Transfer Detail\")")
     private WebElement getReviewDetailScreen;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().text(\"You have entered your 6-digit PIN incorrectly\")")
+    private WebElement getInvalidPinText;
 
     public void clickCancel() {
         TestUtils.waitForVisibility(driver, clickCancel, 150).click();
@@ -178,8 +232,21 @@ public class IntraBankPaymentPage extends BasePage {
         TestUtils.waitForClickability(driver, enter6Pin, 70).click();
     }
 
+    public void enterIncorrectPin() {
+        TestUtils.waitForClickability(driver, enter1Pin, 50).click();
+        TestUtils.waitForClickability(driver, enter2Pin, 50).click();
+        TestUtils.waitForClickability(driver, enter3Pin, 50).click();
+        TestUtils.waitForClickability(driver, enter4Pin, 50).click();
+        TestUtils.waitForClickability(driver, enter5Pin, 70).click();
+        TestUtils.waitForClickability(driver, enterIncorrectPin, 70).click();
+    }
+
     public boolean isAvailableBalanceDashBoardDisplayed() {
         return TestUtils.waitForVisibility(driver, getAvailableBalanceText, 50).isDisplayed();
+    }
+
+    public boolean isInvalidPinIncorrectlyDisplayed() {
+        return TestUtils.waitForVisibility(driver, getInvalidPinText, 50).isDisplayed();
     }
 
     public void clickEyeIcon() {
@@ -200,7 +267,7 @@ public class IntraBankPaymentPage extends BasePage {
         TestUtils.waitForClickability(driver, enter3Pin, 50).click();
         TestUtils.waitForClickability(driver, enter4Pin, 50).click();
         TestUtils.waitForClickability(driver, enter5Pin, 70).click();
-        TestUtils.waitForClickability(driver, enter6Pin, 100).click();
+        TestUtils.waitForClickability(driver, enter6Pin, 120).click();
     }
 
     public void clickBankTransfer() {
@@ -219,6 +286,28 @@ public class IntraBankPaymentPage extends BasePage {
         TestUtils.waitForVisibility(driver, clickRecipientAccountDropDown, 50).click();
     }
 
+    public void enterInvalidAccountNo(String invalidAccountNo) {
+        TestUtils.waitForVisibility(driver, enterAccountNo, 50).sendKeys(invalidAccountNo);
+    }
+
+    public Boolean isInvalidAccountNumberTextDisplayed() {
+        return TestUtils.waitForVisibility(driver, invalidAccountNumberText, 50).isDisplayed();
+    }
+
+    public Boolean isContinueButtonDisabled() {
+
+        WebElement continueButton = TestUtils.waitForVisibility(driver, isContinueButtonDisabled, 50);
+        // Return the inverse of the isEnabled() method.
+        // If isEnabled() is false (disabled), this will return true.
+        // If isEnabled() is true (enabled), this will return false.
+        return !continueButton.isEnabled();
+
+    }
+
+    public void clearAccountNo() {
+        TestUtils.waitForVisibility(driver, clickInvalidAccountNo, 50).click();
+        TestUtils.waitForVisibility(driver, clickInvalidAccountNo, 50).clear();
+    }
     public void selectKAFDBAccount() {
         TestUtils.waitForVisibility(driver, selectKAFDBAccount, 50).click();
     }
@@ -240,7 +329,7 @@ public class IntraBankPaymentPage extends BasePage {
     }
 
     public void enterAccountNo(String accountNo) {
-        TestUtils.waitForVisibility(driver, enterAccountNo, 50).sendKeys(accountNo);
+        TestUtils.waitForVisibility(driver, enterAccountNo, 30).sendKeys(accountNo);
     }
 
     public String getAccountNo() {
@@ -253,9 +342,14 @@ public class IntraBankPaymentPage extends BasePage {
 
     public String getReference1() {
         return TestUtils.waitForVisibility(driver, getReference1, 50).getText();
+
+
     }
 
     public void enterReference2(String ref2) {
+//        By reference2Locator = By.xpath("//android.widget.EditText[@text=\"Enter a reference\"]");
+//        MobileScrollUtils.scrollDownToElement(driver, reference2Locator, 15);
+        TestUtils.waitForVisibility(driver, clickCloseArrow, 30).click();
         TestUtils.waitForVisibility(driver, enterReference2, 50).sendKeys(ref2);
     }
 
@@ -264,11 +358,20 @@ public class IntraBankPaymentPage extends BasePage {
     }
 
     public void clickApprove() {
-        TestUtils.waitForVisibility(driver, clickApprove, 50).click();
+        TestUtils.waitForVisibility(driver, clickApprove, 100).click();
     }
 
+    public void clickReject() {
+        TestUtils.waitForVisibility(driver, clickReject, 50).click();
+    }
+
+
     public boolean isTransactionProcessDisplayed() {
-        return TestUtils.waitForVisibility(driver, getTransactionProcess, 50).isDisplayed();
+        return TestUtils.waitForVisibility(driver, getTransactionProcess, 100).isDisplayed();
+    }
+
+    public boolean isUnsuccessfulStatusDisplayed() {
+        return TestUtils.waitForVisibility(driver, getUnSucessFulStatus, 100).isDisplayed();
     }
 
     public boolean isSucessDisplayed() {
@@ -279,9 +382,26 @@ public class IntraBankPaymentPage extends BasePage {
         return TestUtils.waitForVisibility(driver, getTransferMode, 30).isDisplayed();
     }
 
-    public void clickDone() {
-        TestUtils.waitForVisibility(driver, clickDone, 50).click();
+    public boolean isTransactionPlacedDisplayed() {
+        return TestUtils.waitForVisibility(driver, getTransactionPlacedStatus, 70).isDisplayed();
     }
+
+
+    public void clickDone() {
+        TestUtils.waitForVisibility(driver, clickDone, 100).click();
+    }
+
+    public void clickBasicPlus() {
+        TestUtils.waitForVisibility(driver, clickBasicPlus, 70).click();
+    }
+    public void clickRecentTransaction() {
+        TestUtils.waitForVisibility(driver, clickRecentTransaction, 70).click();
+    }
+
+    public void clickAccounts() {
+        TestUtils.waitForVisibility(driver, clickAccounts, 50).click();
+    }
+
 
     public String validateFrom() {
         return TestUtils.waitForVisibility(driver, validateFrom, 50).getText();
@@ -323,12 +443,21 @@ public class IntraBankPaymentPage extends BasePage {
         return TestUtils.waitForVisibility(driver, getWelcomeBackText, 50).isDisplayed();
     }
 
+    public boolean gettingError(){
+        return TestUtils.waitForVisibility(driver, getErrorMsg, 50).isDisplayed();
+
+    }
+
     public boolean isTransfersScreenDisplayed() {
         return TestUtils.waitForVisibility(driver, getTransfersScreen, 50).isDisplayed();
     }
 
     public boolean isBankTransferScreenDisplayed() {
         return TestUtils.waitForVisibility(driver, getBankTransferScreen, 50).isDisplayed();
+    }
+
+    public boolean isReminderMsgDisplayed() {
+        return TestUtils.waitForVisibility(driver, getReminderMsg, 50).isDisplayed();
     }
 
     public boolean isSecureKafScreenDisplayed() {

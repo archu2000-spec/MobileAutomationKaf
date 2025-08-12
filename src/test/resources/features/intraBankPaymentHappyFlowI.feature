@@ -1,5 +1,4 @@
 @IntraPaymentFlow
-  //mention tags
 
 Feature: user able to create the transaction without biometric scenario-Bank Transfer(KAF DB Bank)
 
@@ -16,7 +15,9 @@ Feature: user able to create the transaction without biometric scenario-Bank Tra
     And the user landing the transaction status screen
     And the user validates the transfer details on the confirmation Screen
     And the user click on done button
+    And the user check the transaction history
 
+    @MP19-T736
     Examples:
       | amount | accountNo  | ref1 | ref2 |
       | 0.01   | 1400001622 | Sit1 |Sit2  |

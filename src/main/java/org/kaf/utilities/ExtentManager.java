@@ -23,7 +23,7 @@ public class ExtentManager {
 
             extent = new ExtentReports();
             extent.attachReporter(htmlReporter);
-            extent.setSystemInfo("Tester Name", "Your Name");
+            extent.setSystemInfo("Tester Name", "Archana M");
         }
         return extent;
     }
