@@ -47,7 +47,6 @@ public class MobileScrollUtils {
             } catch (Exception ignored) {
                 // Element not found on the screen, perform a scroll gesture
                 System.out.println("Element not found. Performing scroll " + (i + 10) + " of " + maxScrolls);
-
                 Sequence scrollSequence = new Sequence(finger, 1)
                         .addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY))
                         .addAction(finger.createPointerDown(0)) // Corrected: Using integer 0 for left button

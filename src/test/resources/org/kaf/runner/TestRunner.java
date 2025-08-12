@@ -20,5 +20,5 @@ import org.junit.runner.RunWith;
         tags = "@MP19-T738" // Fixed: No comma needed after the last option
 )
 public class TestRunner {
-    // This class will be empty, Cucumber will use the annotations
+    // This class will be empty, Cucumber will use the annotation
 }

@@ -20,7 +20,6 @@ public class ExtentManager {
             htmlReporter.config().setTheme(Theme.STANDARD);
             htmlReporter.config().setDocumentTitle("KAF Bank Automation Report");
             htmlReporter.config().setReportName("KAF DB Bank Functional Test Report");
-
             extent = new ExtentReports();
             extent.attachReporter(htmlReporter);
             extent.setSystemInfo("Tester Name", "Archana M");

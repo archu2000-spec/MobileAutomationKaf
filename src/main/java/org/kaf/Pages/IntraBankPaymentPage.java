@@ -187,7 +187,7 @@ public class IntraBankPaymentPage extends BasePage {
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Transfers\")")
     private WebElement getTransfersScreen;
 
-    @AndroidFindBy(xpath = "//android.widget.FrameLayout[@resource-id=\"com.kdb.kafdigitalbanking:id/SCROLL_LAYOUT\"]/android.view.ViewGroup/android.view.ViewGroup[3]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]/android.widget.ImageView")
+    @AndroidFindBy(xpath = "//android.widget.ScrollView[@resource-id=\"com.kdb.kafdigitalbanking:id/SCROLL_LAYOUT\"]/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]/android.widget.ImageView")
     private WebElement clickAccounts;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Invalid account number\")")
@@ -347,8 +347,6 @@ public class IntraBankPaymentPage extends BasePage {
     }
 
     public void enterReference2(String ref2) {
-//        By reference2Locator = By.xpath("//android.widget.EditText[@text=\"Enter a reference\"]");
-//        MobileScrollUtils.scrollDownToElement(driver, reference2Locator, 15);
         TestUtils.waitForVisibility(driver, clickCloseArrow, 30).click();
         TestUtils.waitForVisibility(driver, enterReference2, 50).sendKeys(ref2);
     }

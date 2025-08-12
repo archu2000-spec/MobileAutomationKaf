@@ -2,13 +2,9 @@
 <extentreports>
     <configuration>
         <theme>dark</theme>
-
         <documentTitle>My Automation Test Report</documentTitle>
-
         <reportName>Cucumber Test Results</reportName>
-
         <testViewChartLocation>bottom</testViewChartLocation>
-
         <scripts>
             <![CDATA[
                 $(document).ready(function() {

@@ -67,7 +67,6 @@ Feature: Verify the bank transfer flow to KDB Account is successful when incorre
     And the user validates the transfer details on the unconfirmation Screen
     And the user click on done button
     And the user check the transaction history
-
     @MP19-T736
     Examples:
       | amount | accountNo  | ref1 | ref2 |

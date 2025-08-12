@@ -12,9 +12,7 @@ import java.util.Collections;
 
 
     public class ScrollActions {
-
         private AppiumDriver driver;
-
         public ScrollActions(AppiumDriver driver) {
             this.driver = driver;
         }

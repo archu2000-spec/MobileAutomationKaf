@@ -374,25 +374,7 @@ public class IntraBankPaymentSteps {
             e.printStackTrace();
             Assert.fail("Test failed due to an exception during status screen check: " + e.getMessage());
         }
-//        try {
-//            if (intraBankPaymentPage.isTransactionPlacedDisplayed()) {
-//                logger.info("Successfully displayed 'Transfer Mode Pop Up'.");
-//            }
-//            else if (intraBankPaymentPage.isTransferModePopUpDisplayed()) {
-//                logger.info("Successfully displayed 'Success' screen.");
-//            }
-//            else if (intraBankPaymentPage.isSucessDisplayed()) {
-//                logger.info("Successfully displayed 'Trasaction Placed'.");
-//            } else {
-//                logger.error("'Status Screen' was not displayed.");
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage());
-//            e.printStackTrace();
-//            Assert.fail(e.getMessage());
-//        }
     }
-
 
     @And("the user validates the transfer details on the confirmation Screen")
     public void theUserValidatesTheTransferDetailsOnTheConfirmationScreen() {
